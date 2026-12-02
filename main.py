@@ -983,8 +983,8 @@ class MainWindow(QMainWindow):
         )
 
         self.center_tabs.addTab(live_tab, "Tiempo y Espectro")
-        #self.center_tabs.addTab(self.reconstruction_tab, "Reconstrucción IDFT (WAV)")
-        #self.center_tabs.addTab(self.experiments_tab, "Experimentos (A, B, C)")
+        self.center_tabs.addTab(self.reconstruction_tab, "Reconstrucción IDFT (WAV)")
+        self.center_tabs.addTab(self.experiments_tab, "Experimentos (A, B, C)")
         return self.center_tabs
 
     # --- Manejadores de eventos ---
