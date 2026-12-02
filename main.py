@@ -967,22 +967,20 @@ class MainWindow(QMainWindow):
         live_layout.addWidget(self.spectral_info_label)
 
         # Pestaña 2: Reconstrucción IDFT (WAV)
-        #self.reconstruction_tab = ReconstructionTab(
-        #    analyzer=self.analyzer,
-        #    audio_engine=self.audio_engine,
-        #    on_audio_stop_synth_cb=self._on_pause,
-        #)
-
-        # ----------------------------------------------------------------------------------------------------------------------------------------------
+        self.reconstruction_tab = ReconstructionTab(
+            analyzer=self.analyzer,
+            audio_engine=self.audio_engine,
+            on_audio_stop_synth_cb=self._on_pause,
+        )
 
         # Pestaña 3: Pruebas experimentales
-        #self.experiments_tab = ExperimentsTab(
-        #    bank=self.bank,
-        #    analyzer=self.analyzer,
-        #    on_load_exp_a_cb=self._load_experiment_a,
-        #    on_load_exp_b_cb=self._load_experiment_b,
-        #    on_open_exp_c_cb=lambda: self.center_tabs.setCurrentWidget(self.reconstruction_tab),
-        #)
+        self.experiments_tab = ExperimentsTab(
+            bank=self.bank,
+            analyzer=self.analyzer,
+            on_load_exp_a_cb=self._load_experiment_a,
+            on_load_exp_b_cb=self._load_experiment_b,
+            on_open_exp_c_cb=lambda: self.center_tabs.setCurrentWidget(self.reconstruction_tab),
+        )
 
         self.center_tabs.addTab(live_tab, "Tiempo y Espectro")
         #self.center_tabs.addTab(self.reconstruction_tab, "Reconstrucción IDFT (WAV)")
